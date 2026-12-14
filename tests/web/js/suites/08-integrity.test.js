@@ -49,14 +49,14 @@ module.exports = (t, { read, loadOrder, WEB, createEnv }) => {
     t.test('the intro credits the author with a single LinkedIn link under the tagline', () => {
       const foot = html.match(/<p class="intro-foot">[\s\S]*?<\/p>/)[0];
       t.includes(foot, 'Hecho para estudiantes de computación');
-      t.includes(foot, 'Creado por <a href="https://www.linkedin.com/in/josue-torres-sibaja/"');
+      t.includes(foot, 'Creado por <a href="https://www.linkedin.com/in/josuetorressibaja/"');
       t.includes(foot, 'Josué Torres Sibaja');
       t.eq((foot.match(/<a /g) || []).length, 1);
     });
     t.test('the FAQ links the author name to the portfolio, plus the code on GitHub', () => {
       const faq = html.match(/<h3>¿Quién lo hizo\?<\/h3>[\s\S]*?<\/article>/)[0];
       t.includes(faq, '<a href="https://josuetorressibaja.com/" target="_blank" rel="noopener">Josué Torres Sibaja</a>');
-      t.includes(faq, 'href="https://github.com/josuetorres27/cs-interactive-workshop"');
+      t.includes(faq, 'href="https://github.com/josuetorressibaja/cs-interactive-workshop"');
       t.eq((faq.match(/<a /g) || []).length, 2);
     });
     t.test('the networking station no longer advertises port 8080', () => t.notIncludes(html, '8080'));

@@ -94,7 +94,7 @@ module.exports = (t, { createEnv, read, loadOrder }) => {
     });
     t.test('the author card links to the code on GitHub', () => {
       const faq = html.match(/<h3>¿Quién lo hizo\?<\/h3>[\s\S]*?<\/article>/)[0];
-      t.ok(/<a href="https:\/\/github\.com\/josuetorres27\/cs-interactive-workshop" target="_blank" rel="noopener" class="btn [^"]*"><svg class="ic"><use href="#i-github"\/><\/svg>Ver el código en GitHub<\/a>/.test(faq));
+      t.ok(/<a href="https:\/\/github\.com\/josuetorressibaja\/cs-interactive-workshop" target="_blank" rel="noopener" class="btn [^"]*"><svg class="ic"><use href="#i-github"\/><\/svg>Ver el código en GitHub<\/a>/.test(faq));
     });
     t.test('the footer only names the workshop and its author', () => {
       const foot = html.match(/<footer class="footer">([\s\S]*?)<\/footer>/)[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();

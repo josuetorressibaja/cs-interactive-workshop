@@ -25,7 +25,7 @@ window.I18N_EN = {
   "CS INTERACTIVE WORKSHOP": "<span class=\"logo-small\">CS INTERACTIVE</span> <span class=\"logo-name\">WORKSHOP</span>",
   "Un taller de computación para aprender haciendo": "A computer science workshop for learning by doing",
   "¡Empecemos!": "Let's start!",
-  "Hecho para estudiantes de computación · ECCI · UCRCreado por Josué Torres Sibaja": "Made for computer science students · ECCI · UCR<br><span class=\"intro-credit\">Created by <a href=\"https://www.linkedin.com/in/josue-torres-sibaja/\" target=\"_blank\" rel=\"noopener\">Josue Torres Sibaja</a></span>",
+  "Hecho para estudiantes de computación · ECCI · UCRCreado por Josué Torres Sibaja": "Made for computer science students · ECCI · UCR<br><span class=\"intro-credit\">Created by <a href=\"https://www.linkedin.com/in/josuetorressibaja/\" target=\"_blank\" rel=\"noopener\">Josue Torres Sibaja</a></span>",
   "Hola, soy Bit. Te muestro el taller. ¿Qué es esto?": "Hi, I'm Bit. Let me show you around the workshop. <a href=\"#/about\" class=\"bubble-link\">What is this?</a>",
   "Volver": "Back",
   "Volver al inicio": "Back to home",
@@ -481,5 +481,5 @@ window.I18N_EN = {
   "Referencias": "Refs",
   "Objetos": "Objects",
   "Qué pasó": "What happened",
-  "CS Interactive Workshop · Creado por Josué Torres Sibaja":"CS Interactive Workshop · Created by <a href=\"https://www.linkedin.com/in/josue-torres-sibaja/\" target=\"_blank\" rel=\"noopener\">Josue Torres Sibaja</a>"
+  "CS Interactive Workshop · Creado por Josué Torres Sibaja":"CS Interactive Workshop · Created by <a href=\"https://www.linkedin.com/in/josuetorressibaja/\" target=\"_blank\" rel=\"noopener\">Josue Torres Sibaja</a>"
 };
