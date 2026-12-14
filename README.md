@@ -185,7 +185,7 @@ cs-interactive-workshop/
 Build every native engine:
 
 ```bash
-git clone https://github.com/josuetorres27/cs-interactive-workshop.git
+git clone https://github.com/josuetorressibaja/cs-interactive-workshop.git
 cd cs-interactive-workshop
 make all
 ```
@@ -261,4 +261,4 @@ This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-Created by **Josue Torres Sibaja** · [Portfolio](https://josuetorressibaja.com/) · [LinkedIn](https://www.linkedin.com/in/josue-torres-sibaja/) · [Email](mailto:dev.josue.torres@gmail.com)
+Created by **Josue Torres Sibaja** · [Portfolio](https://josuetorressibaja.com/) · [LinkedIn](https://www.linkedin.com/in/josuetorressibaja/) · [Email](mailto:dev.josue.torres@gmail.com)
