@@ -115,58 +115,58 @@ The included `firebase.json` can also host the site: run `npm run build`, then `
 
 ```text
 cs-interactive-workshop/
-├── Makefile                              # Builds every native engine and runs all tests
-├── LICENSE                               # MIT License
-├── package.json                          # Vite and the Firebase SDK, plus the dev, build and preview scripts
-├── vite.config.mjs                       # Builds web/ into dist/ (hashed files under static/)
-├── firebase.json                         # Firebase Hosting configuration (serves dist/) and cache headers
-├── firestore.rules                       # Firestore rules for student progress
-├── .github/workflows/deploy.yml          # CI: builds the web app, runs every test, then deploys dist/ to Firebase Hosting
-├── docs/                                 # Theory and specifications
-│   ├── algorithms/                       # Sorting guide, complexity analysis
-│   ├── concurrency/                      # Heat diffusion, roundabout, concurrency patterns
-│   └── networking/                       # Protocol, compilation guide, test cases
-├── core-c-engines/                       # Native engines
-│   ├── algorithms/                       # C++17 sorting benchmark and sorters
+├── Makefile                                  # Builds every native engine and runs all tests
+├── LICENSE                                   # MIT License
+├── package.json                              # Vite and the Firebase SDK, plus the dev, build and preview scripts
+├── vite.config.mjs                           # Builds web/ into dist/ (hashed files under static/)
+├── firebase.json                             # Firebase Hosting configuration (serves dist/) and cache headers
+├── firestore.rules                           # Firestore rules for student progress
+├── .github/workflows/deploy.yml              # CI: builds the web app, runs every test, then deploys dist/ to Firebase Hosting
+├── docs/                                     # Theory and specifications
+│   ├── algorithms/                           # Sorting guide, complexity analysis
+│   ├── concurrency/                          # Heat diffusion, roundabout, concurrency patterns
+│   └── networking/                           # Protocol, compilation guide, test cases
+├── core-c-engines/                           # Native engines
+│   ├── algorithms/                           # C++17 sorting benchmark and sorters
 │   ├── concurrency/
-│   │   ├── simulations/roundabout/       # Traffic roundabout with POSIX semaphores
-│   │   ├── simulations/heat-diffusion/   # Shared library (common/) + serial, pthreads, OpenMP programs
-│   │   └── patterns/                     # Bounded buffer, philosophers, H2O, sync benchmark
-│   ├── networking/                       # Multi-threaded TCP server and client (C++17)
-│   │   ├── src/                          # Socket/VSocket wrappers, Server, Client, FileSystem
-│   │   └── ascii_figures/                # The 12 ASCII figures the server sends
-│   └── vcs/src/                          # minigit: SHA-1, Git objects, refs and its command line (C11)
-├── tests/                                # C/C++ suites, Python checks, and the web workshop runner
-└── web/                                  # The web workshop, bundled by Vite
-    ├── index.html                        # Every screen and station
-    ├── css/styles.css                    # Both themes, responsive layouts for phone, tablet and desktop
+│   │   ├── simulations/roundabout/           # Traffic roundabout with POSIX semaphores
+│   │   ├── simulations/heat-diffusion/       # Shared library (common/) + serial, pthreads, OpenMP programs
+│   │   └── patterns/                         # Bounded buffer, philosophers, H2O, sync benchmark
+│   ├── networking/                           # Multi-threaded TCP server and client (C++17)
+│   │   ├── src/                              # Socket/VSocket wrappers, Server, Client, FileSystem
+│   │   └── ascii_figures/                    # The 12 ASCII figures the server sends
+│   └── vcs/src/                              # minigit: SHA-1, Git objects, refs and its command line (C11)
+├── tests/                                    # C/C++ suites, Python checks, and the web workshop runner
+└── web/                                      # The web workshop, bundled by Vite
+    ├── index.html                            # Every screen and station
+    ├── css/styles.css                        # Both themes, responsive layouts for phone, tablet and desktop
     ├── js/
-    │   ├── main.js                       # Entry point: imports every file in load order
-    │   ├── app.js                        # Router, work areas, Bit the guide, tours
-    │   ├── i18n.js, i18n/en.js           # Spanish source text and the English translation
-    │   ├── theme.js                      # Tech lab and wooden workshop themes
-    │   ├── progress.js                   # Progress model (pure data)
-    │   ├── account.js                    # Optional Google sign-in and sync (Firebase SDK loaded on demand)
-    │   ├── firebase-config.js            # Firebase settings (null = guest mode only)
-    │   ├── tracer.js                     # Line-by-line code walkthrough engine
-    │   ├── audio.js                      # Web Audio sound effects
-    │   └── modules/                      # One file per station (plus pure models)
-    │       ├── algorithms.js             # Sorting station
-    │       ├── versus.js                 # Algorithm vs. Algorithm station
-    │       ├── datastructures.js         # Data Structures station (tracer)
-    │       ├── concurrency.js            # The Roundabout station
-    │       ├── heatsim.js, heat.js       # Heat Diffusion: model and station
-    │       ├── httpsim.js, networking.js # TCP Sockets: model and station
-    │       ├── interview.js              # Classic Problems station (tracer)
-    │       ├── sql.js                    # SQL Step by Step station (tracer)
-    │       ├── gitsim.js, git.js         # Git Inside Out: model and station
-    │       ├── cheatsheets.js            # The Notebook station
-    │       ├── notebook.js               # My Notes, the notebook inside The Notebook
-    │       └── figuresData.js            # Embedded copy of the ASCII figures
-    └── public/                           # Copied as is to the root of dist/
-        ├── sitemap.xml, robots.txt       # Search engine files for the custom domain
+    │   ├── main.js                           # Entry point: imports every file in load order
+    │   ├── app.js                            # Router, work areas, Bit the guide, tours
+    │   ├── i18n.js, i18n/en.js               # Spanish source text and the English translation
+    │   ├── theme.js                          # Tech lab and wooden workshop themes
+    │   ├── progress.js                       # Progress model (pure data)
+    │   ├── account.js                        # Optional Google sign-in and sync (Firebase SDK loaded on demand)
+    │   ├── firebase-config.js                # Firebase settings (null = guest mode only)
+    │   ├── tracer.js                         # Line-by-line code walkthrough engine
+    │   ├── audio.js                          # Web Audio sound effects
+    │   └── modules/                          # One file per station (plus pure models)
+    │       ├── algorithms.js                 # Sorting station
+    │       ├── versus.js                     # Algorithm vs. Algorithm station
+    │       ├── datastructures.js             # Data Structures station (tracer)
+    │       ├── concurrency.js                # The Roundabout station
+    │       ├── heatsim.js, heat.js           # Heat Diffusion: model and station
+    │       ├── httpsim.js, networking.js     # TCP Sockets: model and station
+    │       ├── interview.js                  # Classic Problems station (tracer)
+    │       ├── sql.js                        # SQL Step by Step station (tracer)
+    │       ├── gitsim.js, git.js             # Git Inside Out: model and station
+    │       ├── cheatsheets.js                # The Notebook station
+    │       ├── notebook.js                   # My Notes, the notebook inside The Notebook
+    │       └── figuresData.js                # Embedded copy of the ASCII figures
+    └── public/                               # Copied as is to the root of dist/
+        ├── sitemap.xml, robots.txt           # Search engine files for the custom domain
         ├── favicons, icons, site.webmanifest
-        └── assets/ascii_figures/         # ASCII figures served to the web workshop
+        └── assets/ascii_figures/             # ASCII figures served to the web workshop
 ```
 
 ---
