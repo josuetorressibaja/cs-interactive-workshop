@@ -15,7 +15,11 @@
 // what protects student data are the Firestore rules.
 window.FIREBASE_CONFIG = {
   apiKey: 'AIzaSyB9NioXlQzD1bVje5dGj_Z8yXp2ZNN7wwk',
-  authDomain: 'cs-interactive-workshop.firebaseapp.com',
+  // The site's own domain (served by Firebase Hosting, which also serves
+  // /__/auth/handler) so Google's sign-in screen names it instead of
+  // cs-interactive-workshop.firebaseapp.com. Its handler URL is an authorized
+  // redirect URI of the project's OAuth web client.
+  authDomain: 'workshop.josuetorressibaja.com',
   projectId: 'cs-interactive-workshop',
   storageBucket: 'cs-interactive-workshop.firebasestorage.app',
   messagingSenderId: '104803519250',
