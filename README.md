@@ -24,12 +24,13 @@ The web workshop is a lab with workbenches (work areas) and stations. Every stat
 - **Experiment:** Play with a live simulation.
 - **Implement:** The real code from the C/C++ engines and how to run it.
 
-Thirteen stations: twelve on six workbenches, plus The Notebook. Each one has a checklist, and finishing it completes the station.
+Fourteen stations: thirteen on six workbenches, plus The Notebook. Each one has a checklist, and finishing it completes the station.
 
 ### Algorithms and Data Structures
 
 - **Sorting:** Quick, Merge, Heap, Shell, Insertion, Selection, Bubble and Radix (LSD) sort on a live array, with input presets (random, nearly sorted, reversed, few unique), counters and sound mapped to values.
 - **Algorithm vs. Algorithm:** Two of the eight algorithms race on the same array, one operation per tick each, with live comparison and write counters and a verdict that explains who won and why.
+- **Big-O Race:** Six complexities from O(1) to O(2ⁿ), side by side. In the time view, six robots take one step per tick and the student changes n and the speed. In the space view, six algorithms take and give back boxes of memory under a RAM limit, with the peak marked.
 - **Data Structures · Easy and Medium:** Balanced parentheses, reversing a linked list and inserting into a BST, traced line by line like a debugger.
 
 ### Parallel and Concurrent Programming
@@ -153,6 +154,7 @@ cs-interactive-workshop/
     │   └── modules/                          # One file per station (plus pure models)
     │       ├── algorithms.js                 # Sorting station
     │       ├── versus.js                     # Algorithm vs. Algorithm station
+    │       ├── bigo.js                       # Big-O Race station (time and space)
     │       ├── datastructures.js             # Data Structures station (tracer)
     │       ├── concurrency.js                # The Roundabout station
     │       ├── heatsim.js, heat.js           # Heat Diffusion: model and station
@@ -219,7 +221,7 @@ make -C pthreads && make -C openmp
 
 ## Testing
 
-The test suite has 1,542 tests. It uses a zero-dependency C/C++ assertion harness (`tests/runner.h`), Python checks and a dependency-free JavaScript runner that loads the real web files inside a fake DOM, in strict mode like the modules the browser runs.
+The test suite has 1,577 tests. It uses a zero-dependency C/C++ assertion harness (`tests/runner.h`), Python checks and a dependency-free JavaScript runner that loads the real web files inside a fake DOM, in strict mode like the modules the browser runs.
 
 Run every test:
 
@@ -242,8 +244,8 @@ make test-web
 | **Networking** | `tests/networking/test_networking.cpp` | 50 | Request line parsing, headers, response framing, file system chunking, all 12 figures. |
 | **Version control** | `tests/vcs/test_minigit.c` | 42 | SHA-1 vectors, blob, tree, commit and merge hashes checked against real Git, the object store on disk, corrupted objects, short hashes, refs and snapshots of a folder (hidden files, executable bit). |
 | **Web assets** | `tests/web/test_web_assets.py` | 42 | Page anchors, CSS variables, JS syntax, audio, hosting configuration and search engine files. |
-| **Web workshop** | `tests/web/run.js` | 1,118 | Every station and model (sorting, races, roundabout, heat, HTTP over TCP, tracer problems against reference solutions, Git hashes against real Git, merges, conflicts, rebase, reset, revert and every mission), progress and accounts against a fake Firebase backend, Firestore rules, the router, the module load order, both languages, both themes, responsive layouts, cache headers and page integrity. |
-| **Total** | **8 suites** | **1,542** | **All passing** |
+| **Web workshop** | `tests/web/run.js` | 1,153 | Every station and model (sorting, races, Big-O, roundabout, heat, HTTP over TCP, tracer problems against reference solutions, Git hashes against real Git, merges, conflicts, rebase, reset, revert and every mission), progress and accounts against a fake Firebase backend, Firestore rules, the router, the module load order, both languages, both themes, responsive layouts, cache headers and page integrity. |
+| **Total** | **8 suites** | **1,577** | **All passing** |
 
 ---
 

@@ -124,7 +124,7 @@ module.exports = (t, { createEnv, read, loadOrder }) => {
       const env = createEnv(); env.load('js/progress.js');
       t.deepEq(env.window.Progress.CHECKLISTS.versus.items.map((i) => i.id), ['race', 'nlogn', 'upset']);
     });
-    t.test('the algorithms bench says it has 4 stations', () => t.ok(/area\/algorithms" class="bench"[\s\S]*?4 estaciones/.test(html)));
+    t.test('the algorithms bench says it has 5 stations', () => t.ok(/area\/algorithms" class="bench"[\s\S]*?5 estaciones/.test(html)));
     t.test('the station speaks English', () => {
       const env = createEnv(); env.localStorage.setItem('csworkshop-lang', 'en'); env.window.location.reload = () => {};
       env.load('js/i18n.js'); env.load('js/modules/versus.js');

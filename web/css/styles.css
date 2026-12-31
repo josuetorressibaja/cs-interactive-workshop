@@ -992,6 +992,82 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .vs-table td:first-child { font-family: var(--font-sans); font-weight: 700; }
 @media (max-width: 720px) { .vs-lanes { grid-template-columns: 1fr; } }
 
+/* Big-O race: six robots on the track (time) and six shelves of boxes (space) */
+.bo-track, .bo-store {
+  --bo-bot-w: 88px; --bo-plate: #e3e8ee; --bo-rust: #c08457; --bo-screen: #131a22; --bo-led: #7fe6ff; --bo-bulb: #5fd8ff; --bo-tire: #4a535e;
+  display: grid; gap: .5rem;
+}
+:root[data-theme="madera"] .bo-track { --bo-plate: #e6bd85; --bo-rust: #a87348; --bo-screen: #2f3b3a; --bo-led: #8ff0c0; --bo-bulb: #f6c33b; --bo-tire: #6b4a30; }
+.bo-lane, .bo-shelf { --bo-c: var(--mint); display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); border: 2px solid var(--box-ink); border-radius: 12px; overflow: hidden; background: var(--surface-hi); }
+[data-id="log"] { --bo-c: var(--sky-b); }
+[data-id="lin"] { --bo-c: var(--sun-y); }
+[data-id="fib"] { --bo-c: var(--teal); }
+[data-id="nlogn"] { --bo-c: var(--btn-orange-hi); }
+[data-id="quad"] { --bo-c: var(--tomato); }
+[data-id="exp"] { --bo-c: var(--plum); }
+.bo-label { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: .3rem .6rem; border-left: 10px solid var(--bo-c); border-right: 2px solid var(--box-ink); }
+.bo-label b { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.2; color: var(--box-ink); }
+.bo-count { font-family: var(--font-mono); font-size: .72rem; line-height: 1.25; color: var(--text-dim); }
+.bo-what { font-size: .8rem; line-height: 1.2; color: var(--text-dim); }
+/* The road is a conveyor belt that rolls while the race is on */
+.bo-road {
+  position: relative; height: 72px;
+  background: repeating-linear-gradient(90deg, transparent 0 34px, rgba(var(--rgb-ink), .16) 34px 38px) 0 0 / 38px 100%, var(--cv-floor);
+}
+.bo-road::after {
+  content: ''; position: absolute; inset: 0 0 0 auto; width: 16px; border-left: 2px solid var(--box-ink);
+  background: conic-gradient(#fff 25%, #1b2027 0 50%, #fff 0 75%, #1b2027 0) 0 0 / 14px 14px;
+}
+.running .bo-lane:not(.arrived) .bo-road { animation: bo-belt .7s linear infinite; }
+.bo-bot { position: absolute; z-index: 1; left: 0; bottom: 3px; width: var(--bo-bot-w); color: #1b2027; transition: left .12s linear; }
+.bo-bot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bo-wheel, .bo-flame { transform-box: fill-box; transform-origin: center; }
+.bo-flame { transform-origin: right center; }
+.running .bo-lane:not(.arrived) .bo-wheel { animation: bo-spin .7s linear infinite; }
+.running .bo-lane:not(.arrived) .bo-flame { animation: bo-flame .22s ease-in-out infinite alternate; }
+.running .bo-lane:not(.arrived) .bo-smoke { animation: bo-flame .9s ease-in-out infinite alternate; }
+.bo-lane.first .bo-bot svg { animation: bit-hop .6s ease; }
+.bo-lane.asleep .bo-bot { opacity: .75; }
+.bo-tag {
+  position: absolute; top: 50%; right: 26px; transform: translateY(-50%); padding: .12rem .55rem;
+  border: 2px solid #1b2027; border-radius: var(--pill); background: #fff; color: #1b2027; font-weight: 800; font-size: .82rem; white-space: nowrap;
+}
+.bo-tag.at-start { right: auto; left: 12px; }
+.bo-tag:empty { display: none; }
+.bo-lane.first .bo-tag { background: var(--sun-y); }
+.bo-lane.asleep .bo-tag { background: #ffd9d4; }
+.bo-table th { text-transform: none; }
+.bo-rack { min-width: 0; padding: .45rem .55rem; }
+.bo-boxes { display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 2px; }
+.bo-boxes i { aspect-ratio: 1; border-radius: 2px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--paper-line); }
+.bo-boxes i.was, .legend i.lg-was { background: color-mix(in srgb, var(--bo-c, var(--sky-b)) 28%, var(--paper)); box-shadow: inset 0 0 0 1px var(--bo-c, var(--sky-b)); }
+.bo-boxes i.on, .legend i.lg-on { background: var(--bo-c, var(--sky-b)); box-shadow: inset 0 0 0 1px var(--box-ink); }
+.legend i.lg-free { background: var(--paper-2); }
+.bo-legend { flex-wrap: wrap; }
+.bo-legend > span + span { margin-left: .6rem; }
+.bo-info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .6rem; margin-top: .3rem; min-height: 1.2rem; }
+.bo-state { font-weight: 800; font-size: .8rem; line-height: 1.2; color: var(--mint-dark); }
+.bo-shelf.oom { border-color: var(--tomato); animation: bo-shake .35s ease; }
+.bo-shelf.oom .bo-state { color: var(--tomato-dark); }
+@keyframes bo-belt { to { background-position: -38px 0, 0 0; } }
+@keyframes bo-spin { to { transform: rotate(360deg); } }
+@keyframes bo-flame { from { transform: scaleX(.75); } to { transform: scaleX(1.2); } }
+@keyframes bo-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (max-width: 720px) {
+  .bo-track, .bo-store { --bo-bot-w: 72px; }
+  .bo-lane, .bo-shelf { grid-template-columns: minmax(0, 1fr); }
+  .bo-label { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .6rem; padding-block: .15rem; border-right: 0; border-bottom: 2px solid var(--box-ink); }
+  .bo-road { height: 60px; }
+}
+@media (max-width: 360px) {
+  .bo-track, .bo-store { --bo-bot-w: 58px; }
+  .bo-tag { padding-inline: .4rem; font-size: .72rem; }
+  .bo-tag.at-start { left: 6px; }
+  /* The ten-digit number wraps instead of pushing the card */
+  .bo-table { font-size: .74rem; }
+  .bo-table td:not(:first-child) { white-space: normal; }
+}
+
 /* ── Learn / Implement content ─────────────────────────────── */
 /* Cards share a row and the last row grows to fill it, so no row ends in an empty gap */
 .learn-grid { display: flex; flex-wrap: wrap; gap: 1.6rem; }

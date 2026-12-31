@@ -14,6 +14,7 @@ import './account.js';
 import './modules/figuresData.js';
 import './modules/algorithms.js';
 import './modules/versus.js';
+import './modules/bigo.js';
 import './modules/concurrency.js';
 import './modules/heatsim.js';
 import './modules/heat.js';

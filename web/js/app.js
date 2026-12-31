@@ -14,6 +14,7 @@ const AREAS = {
 const MODULES = {
   algorithms:     { title: T('Ordenamiento', 'Sorting'),                 area: 'algorithms',   steps: true },
   versus:         { title: T('Algoritmo vs. algoritmo', 'Algorithm vs. algorithm'), area: 'algorithms', steps: true },
+  bigo:           { title: T('Carrera Big-O', 'Big-O race'),             area: 'algorithms',   steps: true },
   'datastructures-easy':   { title: T('Estructuras de datos · Fácil', 'Data structures · Easy'),   area: 'algorithms', steps: true, tracer: 'dsStations.easy' },
   'datastructures-medium': { title: T('Estructuras de datos · Media', 'Data structures · Medium'), area: 'algorithms', steps: true, tracer: 'dsStations.medium' },
   concurrency:    { title: T('La Rotonda', 'The Roundabout'),            area: 'parallel',      steps: true },
@@ -26,7 +27,7 @@ const MODULES = {
   git:            { title: T('Git por dentro', 'Git inside out'),        area: 'engineering',   steps: true },
   cheatsheets:    { title: T('El Cuaderno', 'The Notebook'),             area: null,          steps: false }
 };
-const MODULE_ORDER = ['algorithms', 'versus', 'datastructures-easy', 'datastructures-medium', 'concurrency', 'heat', 'networking',
+const MODULE_ORDER = ['algorithms', 'versus', 'bigo', 'datastructures-easy', 'datastructures-medium', 'concurrency', 'heat', 'networking',
   'problems-easy', 'problems-medium', 'problems-hard', 'sql', 'git', 'cheatsheets'];
 const STEP_IDS = ['play', 'learn', 'build'];
 const MAX_TOASTS = 3;
@@ -58,6 +59,11 @@ const GUIDE_LINES = {
     play: T('Escoge dos algoritmos y dale a ¡Arranquen!: los dos ordenan el mismo arreglo, una operación a la vez.', 'Pick two algorithms and press Go!: both sort the same array, one operation at a time.'),
     learn: T('Gana el que hace menos operaciones. Aquí ves por qué, y cuánto cuesta cada algoritmo.', 'The one that makes fewer operations wins. Here you see why, and how much each algorithm costs.'),
     build: T('Arma tu propia carrera en C++: cuenta comparaciones y mide el tiempo.', 'Build your own race in C++: count comparisons and measure the time.')
+  },
+  bigo: {
+    play: T('Mis primos corren todos a la misma velocidad. Sube n y mira quién se queda atrás. En Espacio, cuida la RAM.', 'My cousins all run at the same speed. Raise n and see who falls behind. In Space, watch the RAM.'),
+    learn: T('Tiempo es cuántos pasos das; espacio es cuánta memoria ocupas a la vez. No siempre van juntos.', 'Time is how many steps you take; space is how much memory you hold at once. They do not always go together.'),
+    build: T('Una función por cada complejidad y tres versiones de Fibonacci para comparar.', 'One function per complexity and three versions of Fibonacci to compare.')
   },
   concurrency: {
     play: T('Los autos son hilos. Apaga los semáforos o pulsa «Provocar deadlock» para ver la rotonda trabarse.', 'The cars are threads. Turn off the semaphores or press "Cause deadlock" to watch the roundabout lock up.'),
@@ -112,6 +118,12 @@ const TOURS = {
     { sel: '#vsPresets', title: T('La misma pista para los dos', 'The same track for both'), text: T('Los dos ordenan exactamente el mismo arreglo. Prueba también Casi ordenado.', 'Both sort exactly the same array. Also try Nearly sorted.') },
     { sel: '#btnVsRun', title: T('¡Arranquen!', 'Go!'), text: T('En cada tic, cada uno hace una operación: comparar o escribir.', 'On every tick, each one makes one operation: a comparison or a write.') },
     { sel: '#vsStage', title: T('La pista', 'The track'), text: T('La barra de abajo muestra cuánto le falta a cada uno. Gana el que necesita menos operaciones.', 'The bar below shows how much each one has left. The one that needs fewer operations wins.') }
+  ],
+  bigo: [
+    { sel: '#boModes', title: T('Tiempo y espacio', 'Time and space'), text: T('Dos simulaciones: una carrera para el tiempo y una bodega para la memoria.', 'Two simulations: a race for time and a warehouse for memory.') },
+    { sel: '#boNCtl', title: T('El tamaño del problema', 'The size of the problem'), text: T('n es la cantidad de datos. Prueba con 8 y luego con 16: a unos casi no les afecta y a otros los hunde.', 'n is the amount of data. Try 8 and then 16: some barely notice and others sink.') },
+    { sel: '#btnBoRun', title: T('¡Arranquen!', 'Go!'), text: T('Todos dan los mismos pasos por segundo. Lo único que cambia es cuántos pasos necesita cada uno.', 'Everyone takes the same number of steps per second. All that changes is how many steps each one needs.') },
+    { sel: '#modSteps', title: T('¿Por qué crecen así?', 'Why do they grow like that?'), text: T('En «Entiende» están los números y ejemplos reales de cada complejidad.', 'The numbers and real examples of each complexity are in "Understand".') }
   ],
   concurrency: [
     { sel: '#concSubtabs', title: T('Dos simulaciones', 'Two simulations'), text: T('La rotonda y dos patrones clásicos: el buffer acotado y los filósofos comensales.', 'The roundabout and two classic patterns: the bounded buffer and the dining philosophers.') },
@@ -218,7 +230,7 @@ class App {
   init() {
     document.querySelectorAll('.bit-slot').forEach(el => { el.innerHTML = BIT_SVG; });
 
-    ['algorithmsStation', 'versusStation', 'concurrencyStation', 'heatStation', 'networkingStation', 'gitStation', 'cheatsheetsStation', 'notebookStation', 'sqlStation']
+    ['algorithmsStation', 'versusStation', 'bigoStation', 'concurrencyStation', 'heatStation', 'networkingStation', 'gitStation', 'cheatsheetsStation', 'notebookStation', 'sqlStation']
       .forEach(name => { if (window[name]) window[name].init(); });
     Object.values(MODULES).forEach(m => { const st = m.tracer && m.tracer.includes('.') && stationAt(m.tracer); if (st) st.init(); });
 
@@ -375,6 +387,8 @@ class App {
     if (sorting && sorting.isRunning) sorting.pause();
     const race = window.versusStation;
     if (race && race.isRunning) race.pause();
+    const bigo = window.bigoStation;
+    if (bigo && bigo.isRunning) bigo.pause();
     const heat = window.heatStation;
     if (heat && heat.running) heat.pause();
   }

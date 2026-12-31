@@ -27,6 +27,15 @@
         { id: 'upset', label: T('Ver a un O(n²) ganarle a un O(n log n)', 'Watch an O(n²) beat an O(n log n)') }
       ]
     },
+    bigo: {
+      title: T('Carrera Big-O', 'Big-O race'),
+      items: [
+        { id: 'race', label: T('Terminar una carrera de tiempo', 'Finish a time race') },
+        { id: 'forever', label: T('Ver a O(2ⁿ) quedarse a medio camino', 'Watch O(2ⁿ) get stuck halfway') },
+        { id: 'oom', label: T('Quedarse sin memoria en la bodega', 'Run out of memory in the warehouse') },
+        { id: 'fits', label: T('Lograr que los seis quepan en la RAM', 'Make all six fit in RAM') }
+      ]
+    },
     'datastructures-easy': {
       title: T('Estructuras de datos · Fácil', 'Data structures · Easy'),
       items: [walk('valid-parens', T('Paréntesis balanceados', 'Balanced parentheses')), walk('reverse-list', T('Invertir una lista enlazada', 'Reverse a linked list'))]

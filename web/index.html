@@ -450,7 +450,7 @@
             <span class="station-code">CI-0112</span>
             <h3 class="bench-name">Algoritmos y Estructuras de Datos</h3>
             <p class="bench-line">Ordenamiento, carreras · Pilas, listas y árboles</p>
-            <span class="bench-go">4 estaciones <svg class="ic"><use href="#i-arrow-r"/></svg></span>
+            <span class="bench-go">5 estaciones <svg class="ic"><use href="#i-arrow-r"/></svg></span>
           </a>
 
           <a href="#/area/parallel" class="bench" style="--accent:var(--mint)">
@@ -574,6 +574,28 @@
               <span class="station-code">SIMULACIÓN</span>
               <h3 class="station-name">Algoritmo vs. algoritmo</h3>
               <p class="station-line">Dos algoritmos, el mismo arreglo: ¿cuál termina primero?</p>
+              <span class="station-go">Entrar <svg class="ic"><use href="#i-arrow-r"/></svg></span>
+            </a>
+          </div>
+
+          <div class="station" data-area="algorithms">
+            <a href="#/workshop/bigo" class="station-card" data-tab="bigo" style="--accent:var(--plum)">
+              <div class="station-art">
+                <svg viewBox="0 0 160 100" aria-hidden="true">
+                  <g stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                    <rect x="6" y="10" width="148" height="80" rx="6" style="fill:var(--paper)"/>
+                    <path d="M8 37h144M8 64h144" stroke-dasharray="10 9"/>
+                    <path d="M132 12v76" stroke-width="8" stroke-dasharray="7 9" stroke-linecap="butt"/>
+                    <path d="M92 16h20l12 7.5-12 7.5H92z" style="fill:var(--mint)"/>
+                    <path d="M92 19l-12 4.5 12 4.5z" style="fill:var(--sun-y)"/>
+                    <rect x="58" y="43" width="28" height="13" rx="4" style="fill:var(--sun-y)"/><circle cx="65" cy="57" r="4.5" style="fill:var(--paper)"/><circle cx="79" cy="57" r="4.5" style="fill:var(--paper)"/>
+                    <rect x="16" y="70" width="18" height="12" rx="3" style="fill:var(--tomato)"/>
+                  </g>
+                </svg>
+              </div>
+              <span class="station-code">SIMULACIÓN</span>
+              <h3 class="station-name">Carrera Big-O</h3>
+              <p class="station-line">Seis complejidades corren y llenan la memoria. ¿Cuál aguanta?</p>
               <span class="station-go">Entrar <svg class="ic"><use href="#i-arrow-r"/></svg></span>
             </a>
           </div>
@@ -1164,6 +1186,201 @@ int main() {
                   <li>Con n grande, un n² pierde siempre contra un n log n.</li>
                   <li>Con n pequeño o casi ordenado, Insertion Sort puede ganarle a cualquiera.</li>
                   <li>Dos algoritmos con la misma O pueden tardar distinto por la caché y las constantes.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ MODULE: BIG-O RACE ============ -->
+        <section id="tab-bigo" class="tab-pane">
+
+          <div class="step-pane active" data-step="play">
+            <div class="subtabs" id="boModes">
+              <button class="subtab active" data-mode="time">Tiempo: la carrera</button>
+              <button class="subtab" data-mode="space">Espacio: la bodega</button>
+            </div>
+            <div class="workspace-grid">
+              <div class="clipboard">
+                <div class="ctl" id="boNCtl">
+                  <div class="ctl-label"><label for="boN">Tamaño del problema</label><span id="boNVal" class="ctl-value">n = 8</span></div>
+                  <input type="range" id="boN" min="4" max="32" value="8">
+                </div>
+
+                <div class="ctl">
+                  <div class="ctl-label"><label for="boSpeed">Pasos</label><span id="boSpeedVal" class="ctl-value">10 por segundo</span></div>
+                  <input type="range" id="boSpeed" min="2" max="100" value="10">
+                </div>
+
+                <div class="ctl" id="boRam" hidden>
+                  <div class="ctl-label">Memoria RAM</div>
+                  <div class="chips">
+                    <button class="chip" data-ram="32">32 cajas</button>
+                    <button class="chip active" data-ram="64">64 cajas</button>
+                    <button class="chip" data-ram="128">128 cajas</button>
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button id="btnBoRun" class="btn btn-primary"><svg class="ic"><use href="#i-play"/></svg>¡Arranquen!</button>
+                  <button id="btnBoReset" class="btn btn-sm"><svg class="ic"><use href="#i-reset"/></svg>Reiniciar</button>
+                </div>
+              </div>
+
+              <div class="stage" id="boStage">
+                <div class="bo-track" id="boTrack"></div>
+                <div class="bo-store" id="boStore" hidden></div>
+                <div class="legend">
+                  <span id="boLegend" class="bo-legend" hidden><span><i class="lg-on"></i>En uso</span><span><i class="lg-was"></i>Pico (ya devuelta)</span><span><i class="lg-free"></i>Libre</span></span>
+                  <span class="vs-status"><span>Estado:</span> <b id="boStatus">Listo</b></span>
+                </div>
+                <div class="note vs-result" id="boResult" role="status" hidden><strong id="boResultTitle"></strong><span id="boResultText"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-pane" data-step="learn">
+            <div class="learn-grid">
+              <article class="learn-card">
+                <h3>¿Qué mide Big-O?</h3>
+                <p>Cómo <strong>crece</strong> el costo de un algoritmo cuando crece <em>n</em>, la cantidad de datos. No dice cuántos segundos tarda: dice qué pasa si mañana tienes el doble de datos.</p>
+                <div class="note"><strong>Por eso todos corren igual</strong>En la carrera, cada robot da los mismos pasos por segundo. El primero no es más rápido: necesita menos pasos.</div>
+              </article>
+
+              <article class="learn-card">
+                <h3>Pasos según n</h3>
+                <p>Duplicar n no le hace nada a O(1), le suma un paso a O(log n) y eleva O(2ⁿ) al cuadrado.</p>
+                <table class="vs-table bo-table">
+                  <thead><tr><th>Complejidad</th><th>n = 8</th><th>n = 16</th><th>n = 32</th></tr></thead>
+                  <tbody>
+                    <tr><td>O(1)</td><td>1</td><td>1</td><td>1</td></tr>
+                    <tr><td>O(log n)</td><td>3</td><td>4</td><td>5</td></tr>
+                    <tr><td>O(n)</td><td>8</td><td>16</td><td>32</td></tr>
+                    <tr><td>O(n log n)</td><td>24</td><td>64</td><td>160</td></tr>
+                    <tr><td>O(n²)</td><td>64</td><td>256</td><td>1024</td></tr>
+                    <tr><td>O(2ⁿ)</td><td>256</td><td>65 536</td><td>4 294 967 296</td></tr>
+                  </tbody>
+                </table>
+              </article>
+
+              <article class="learn-card">
+                <h3>Dónde aparece cada una</h3>
+                <ul class="plain">
+                  <li><strong>O(1):</strong> leer una posición de un arreglo.</li>
+                  <li><strong>O(log n):</strong> búsqueda binaria, porque cada paso descarta la mitad.</li>
+                  <li><strong>O(n):</strong> recorrer una lista una vez.</li>
+                  <li><strong>O(n log n):</strong> Merge Sort y Heap Sort.</li>
+                  <li><strong>O(n²):</strong> comparar todos contra todos.</li>
+                  <li><strong>O(2ⁿ):</strong> probar todos los subconjuntos.</li>
+                </ul>
+              </article>
+
+              <article class="learn-card">
+                <h3>El espacio no es una carrera</h3>
+                <p>La memoria se <strong>devuelve</strong> y se vuelve a usar. Por eso no importa cuántas cajas pediste en total, sino el <strong>pico</strong>: cuántas tenías ocupadas a la vez.</p>
+                <p>Merge Sort pide memoria en cada mezcla, pero la devuelve al terminarla. Su pico es de n cajas, no de n log n.</p>
+              </article>
+
+              <article class="learn-card wide">
+                <h3>El reto: Fibonacci</h3>
+                <p>Fibonacci recursivo tarda O(2ⁿ), pero solo necesita O(n) de memoria. ¿Cómo puede ser?</p>
+                <ol class="numbered">
+                  <li><strong>Cada llamada abre otras dos.</strong> El total de llamadas crece de forma exponencial, y ese es el tiempo.</li>
+                  <li><strong>Pero no están todas abiertas a la vez.</strong> La segunda empieza cuando la primera ya terminó y devolvió su memoria.</li>
+                  <li><strong>En la pila solo vive un camino.</strong> De fib(n) hasta fib(1) hay n llamadas: ese es el espacio.</li>
+                </ol>
+                <div class="note"><strong>Pruébalo</strong>En la bodega, usa n = 16. Su estante sube y baja sin parar, y nunca pasa de 16 cajas.</div>
+              </article>
+
+              <article class="learn-card wide">
+                <h3>Experimentos para probar</h3>
+                <ol class="numbered">
+                  <li><strong>Carrera con n = 4.</strong> O(n²) y O(2ⁿ) empatan: los dos necesitan 16 pasos. Con datos pequeños, casi todo parece rápido.</li>
+                  <li><strong>Carrera con n = 32 y 100 pasos por segundo.</strong> Cinco terminan en segundos. Mira cuánto le falta a O(2ⁿ).</li>
+                  <li><strong>Bodega con n = 8 y 64 cajas.</strong> La tabla de n × n cabe justo. Sube n a 9 y ya no.</li>
+                  <li><strong>Más RAM no salva a O(2ⁿ).</strong> Duplica las cajas y solo podrás sumarle 1 a n.</li>
+                </ol>
+              </article>
+            </div>
+          </div>
+
+          <div class="step-pane" data-step="build">
+            <div class="learn-grid">
+              <article class="learn-card wide">
+                <h3>Una función por complejidad en C++</h3>
+                <pre class="code">#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+using Datos = std::vector&lt;int&gt;;
+
+// O(1): una sola lectura, sin importar el tamaño
+int primero(const Datos&amp; a) { return a[0]; }
+
+// O(log n): cada vuelta descarta la mitad (a debe estar ordenado)
+bool buscar(const Datos&amp; a, int x) {
+  int lo = 0, hi = (int)a.size() - 1;
+  while (lo &lt;= hi) {
+    int mid = lo + (hi - lo) / 2;
+    if (a[mid] == x) return true;
+    if (a[mid] &lt; x) lo = mid + 1; else hi = mid - 1;
+  }
+  return false;
+}
+
+// O(n): pasa una vez por cada elemento
+long long suma(const Datos&amp; a) { long long s = 0; for (int x : a) s += x; return s; }
+
+// O(n log n): ordenar comparando
+void ordenar(Datos&amp; a) { std::sort(a.begin(), a.end()); }
+
+// O(n²): compara todos los pares
+bool hayRepetidos(const Datos&amp; a) {
+  for (size_t i = 0; i &lt; a.size(); i++)
+    for (size_t j = i + 1; j &lt; a.size(); j++)
+      if (a[i] == a[j]) return true;
+  return false;
+}
+
+// O(2ⁿ): con o sin a[i], para cada elemento
+int subconjuntosQueSuman(const Datos&amp; a, int meta, size_t i = 0) {
+  if (i == a.size()) return meta == 0;
+  return subconjuntosQueSuman(a, meta, i + 1) + subconjuntosQueSuman(a, meta - a[i], i + 1);
+}</pre>
+              </article>
+              <article class="learn-card wide">
+                <h3>Tres veces Fibonacci</h3>
+                <pre class="code">// Tiempo O(2ⁿ), espacio O(n): recalcula lo mismo una y otra vez
+long long fib(int n) { return n &lt; 2 ? n : fib(n - 1) + fib(n - 2); }
+
+// Tiempo O(n), espacio O(n): guarda cada resultado (memo empieza con n + 1 valores en -1)
+long long fibMemo(int n, std::vector&lt;long long&gt;&amp; memo) {
+  if (n &lt; 2) return n;
+  if (memo[n] != -1) return memo[n];
+  return memo[n] = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);
+}
+
+// Tiempo O(n), espacio O(1): solo hacen falta los dos últimos
+long long fibDos(int n) {
+  long long a = 0, b = 1;
+  for (int i = 0; i &lt; n; i++) { long long c = a + b; a = b; b = c; }
+  return a;
+}</pre>
+              </article>
+              <article class="learn-card">
+                <h3>Cómo calcular el tiempo</h3>
+                <ul class="plain">
+                  <li>Un ciclo sobre n datos: <strong>O(n)</strong>. Uno dentro de otro: <strong>O(n²)</strong>.</li>
+                  <li>Si cada vuelta parte el problema a la mitad: <strong>O(log n)</strong>.</li>
+                  <li>Partes seguidas se suman y manda la más grande: O(n) + O(n²) es <strong>O(n²)</strong>.</li>
+                  <li>Las constantes no cuentan: 3n pasos siguen siendo <strong>O(n)</strong>.</li>
+                </ul>
+              </article>
+              <article class="learn-card">
+                <h3>Cómo calcular el espacio</h3>
+                <ul class="plain">
+                  <li>Cuenta la memoria <strong>extra</strong>, sin los datos de entrada.</li>
+                  <li>Unas cuantas variables: <strong>O(1)</strong>. Una copia del arreglo: <strong>O(n)</strong>.</li>
+                  <li>La recursión también ocupa: suma la <strong>profundidad</strong> de la pila, no el total de llamadas.</li>
+                  <li>Muchas veces puedes cambiar memoria por tiempo, como en Fibonacci con memo.</li>
                 </ul>
               </article>
             </div>
