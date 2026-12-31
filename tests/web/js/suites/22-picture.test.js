@@ -54,7 +54,7 @@ module.exports = (t, { createEnv, read, loadOrder, WEB }) => {
   t.suite('picture · intro and speed', () => {
     t.test('the picture, its numbers, the shuffle and the flip come in that order', () => {
       const seen = []; for (let ms = 0; ms < P.INTRO_MS; ms += 50) { const f = P.phaseAt(ms); if (seen[seen.length - 1] !== f.id) seen.push(f.id); t.ok(f.p >= 0 && f.p < 1); }
-      t.deepEq(seen, ['whole', 'number', 'shuffle', 'flip']); t.eq(P.phaseAt(P.INTRO_MS), null);
+      t.deepEq(seen, ['whole', 'number', 'shuffle', 'flip']); t.eq(P.phaseAt(P.INTRO_MS), null); t.eq(P.INTRO_MS, 10000);
     });
     t.test('the intro plays by itself and leaves the pieces ready', () => {
       const { stn, env } = boot(); stn.setView('picture'); t.eq(stn.intro.phase.id, 'whole');

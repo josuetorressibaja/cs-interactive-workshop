@@ -13,10 +13,10 @@
 
   // Before the race: the picture, its numbers, the shuffle, and each number turning into its piece
   const PHASES = [
-    { id: 'whole', ms: 1100, text: T('1 de 4 · Esta es la imagen que hay que armar.', '1 of 4 · This is the picture to put together.') },
-    { id: 'number', ms: 1500, text: T('2 de 4 · Cada pieza recibe un número: su lugar.', '2 of 4 · Every piece gets a number: its place.') },
-    { id: 'shuffle', ms: 1700, text: T('3 de 4 · Se revuelven, igual para los dos.', '3 of 4 · They are shuffled, the same for both.') },
-    { id: 'flip', ms: 1500, text: T('4 de 4 · Cada número muestra su pedacito de imagen.', '4 of 4 · Every number shows its bit of the picture.') }
+    { id: 'whole', ms: 1800, text: T('1 de 4 · Esta es la imagen que hay que armar.', '1 of 4 · This is the picture to put together.') },
+    { id: 'number', ms: 2700, text: T('2 de 4 · Cada pieza recibe un número: su lugar.', '2 of 4 · Every piece gets a number: its place.') },
+    { id: 'shuffle', ms: 3000, text: T('3 de 4 · Se revuelven, igual para los dos.', '3 of 4 · They are shuffled, the same for both.') },
+    { id: 'flip', ms: 2500, text: T('4 de 4 · Cada número muestra su pedacito de imagen.', '4 of 4 · Every number shows its bit of the picture.') }
   ];
   const INTRO_MS = PHASES.reduce((s, p) => s + p.ms, 0);
   function phaseAt(ms) {
