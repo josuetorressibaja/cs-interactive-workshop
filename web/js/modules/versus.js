@@ -3,6 +3,7 @@
 // operations (compare two positions, swap two, write one value); the race then plays both lists
 // side by side, one operation per side per tick. Whoever needs fewer operations finishes first,
 // which is exactly the work that Big-O notation counts.
+// The array is shown as bars or as the pieces of a picture (see picture.js).
 (function (root) {
   const NAMES = {
     quick: 'Quick Sort', merge: 'Merge Sort', heap: 'Heap Sort', shell: 'Shell Sort',
@@ -32,15 +33,24 @@
     return a;
   }
 
+  // An operation packed in one number: 2 bits of type, 11 of position, 11 of position or value.
+  // A picture of 1024 pieces can take 800,000 operations, too many for one object each.
+  const TYPES = ['cmp', 'swap', 'set'];
+  const pack = (t, i, k) => (t << 22) | (i << 11) | k;
+  function unpack(code) {
+    const t = TYPES[code >> 22], i = (code >> 11) & 2047, k = code & 2047;
+    return t === 'set' ? { t, i, v: k } : { t, i, j: k };
+  }
+
   // Every operation a sort makes on its own copy of the array
-  function trace(algo, input) {
+  function trace(algo, input, packed = false) {
     const a = input.slice();
     const n = a.length;
     const ops = [];
     let comparisons = 0, writes = 0;
-    const cmp = (i, j) => { ops.push({ t: 'cmp', i, j }); comparisons++; return a[i] - a[j]; };
-    const swap = (i, j) => { ops.push({ t: 'swap', i, j }); writes++; [a[i], a[j]] = [a[j], a[i]]; };
-    const set = (i, v) => { ops.push({ t: 'set', i, v }); writes++; a[i] = v; };
+    const cmp = (i, j) => { ops.push(packed ? pack(0, i, j) : { t: 'cmp', i, j }); comparisons++; return a[i] - a[j]; };
+    const swap = (i, j) => { ops.push(packed ? pack(1, i, j) : { t: 'swap', i, j }); writes++; [a[i], a[j]] = [a[j], a[i]]; };
+    const set = (i, v) => { ops.push(packed ? pack(2, i, v) : { t: 'set', i, v }); writes++; a[i] = v; };
 
     const SORTS = {
       bubble() {
@@ -144,7 +154,15 @@
       this.isRunning = false;
       this.raf = null;
       this.finished = false;
+      // Picture view
+      this.view = 'bars';
+      this.pieces = 256;
+      this.image = 'starry';
+      this.numbers = false;
+      this.intro = null;
     }
+
+    get isPicture() { return this.view === 'picture'; }
 
     tc(name, fallback) { return root.Theme ? root.Theme.color(name, fallback) : fallback; }
     $(id) { return document.getElementById(id); }
@@ -180,14 +198,81 @@
         this.$('vsSpeedVal').textContent = `${this.speed}%`;
       });
       this.$('btnVsRun').addEventListener('click', () => (this.isRunning ? this.pause() : this.start()));
+      this.$('btnVsSkip').addEventListener('click', () => this.skip());
+      const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+      all('#vsModes .subtab', (btn) => btn.addEventListener('click', () => this.setView(btn.dataset.view)));
+      const choose = (group, use) => all(`${group} .chip`, (btn) => btn.addEventListener('click', () => {
+        all(`${group} .chip`, (b) => b.classList.toggle('active', b === btn));
+        use(btn);
+      }));
+      choose('#vsImages', (btn) => { this.image = btn.dataset.image; this.loadImage(); this.shuffle(); });
+      choose('#vsPieces', (btn) => { this.pieces = parseInt(btn.dataset.pieces, 10); this.shuffle(); });
+      this.$('vsNumbers').addEventListener('change', (e) => { this.numbers = !!e.target.checked; this.render(); });
+      ['left', 'right'].forEach((side) => this.bindLens(this.lanes[side]));
       this.$('btnVsShuffle').addEventListener('click', () => this.shuffle());
     }
+
+    // Point at (or tap) a piece to read its number
+    bindLens(lane) {
+      const at = (e) => {
+        const r = lane.canvas.getBoundingClientRect();
+        return { x: Math.min(0.999, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(0.999, Math.max(0, (e.clientY - r.top) / r.height)) };
+      };
+      const show = (lens) => { if (!this.isPicture) return; lane.lens = lens; if (!this.isRunning && !this.intro) this.render(); };
+      lane.canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') show(at(e)); });
+      // On a touch screen it stays after lifting the finger; a second tap closes it
+      lane.canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') show(lane.lens ? null : at(e)); });
+      lane.canvas.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') show(null); });
+    }
+
+    // Bars or picture: the same race drawn in two ways
+    setView(view) {
+      this.view = view === 'picture' ? 'picture' : 'bars';
+      const pic = this.isPicture;
+      document.querySelectorAll('#vsModes .subtab').forEach((b) => b.classList.toggle('active', b.dataset.view === this.view));
+      this.$('vsStage').classList.toggle('is-picture', pic);
+      ['vsImages', 'vsPieces', 'vsNumbersCtl', 'vsPhase'].forEach((id) => { this.$(id).hidden = !pic; });
+      ['vsSizeCtl', 'vsFewUnique'].forEach((id) => { this.$(id).hidden = pic; });
+      // Every piece has its own place, so an array with repeated values makes no sense here
+      if (pic && this.dist === 'few-unique') {
+        this.dist = 'random';
+        document.querySelectorAll('#vsPresets .chip').forEach((b) => b.classList.toggle('active', b.dataset.dist === 'random'));
+      }
+      if (pic) this.loadImage();
+      this.shuffle();
+    }
+
+    loadImage() { root.Picture.load(this.image, () => { if (this.isPicture && !this.isRunning && !this.intro) this.render(); }); }
 
     // A new starting array (the same one for both sides)
     shuffle() {
       this.stop();
-      this.array = makeArray(this.dist, this.size);
+      this.array = this.isPicture ? root.Picture.shuffled(this.dist, this.pieces) : makeArray(this.dist, this.size);
       this.reset();
+      if (this.isPicture) this.playIntro();
+    }
+
+    // How the picture turns into numbers and back, before the race
+    playIntro() {
+      const still = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still) return;
+      let last = null, t = 0;
+      const token = {};
+      const frame = (now) => {
+        if (!this.intro || this.intro.token !== token) return;
+        // The first frame waits for the picture (a second at most, in case it never comes)
+        if (last !== null) this.introWait += now - last;
+        if (last !== null && (root.Picture.get(this.image) || this.introWait > 1000)) t += Math.min(100, now - last);
+        last = now;
+        const phase = root.Picture.phaseAt(t);
+        this.intro = phase ? { token, phase } : null;
+        this.render();
+        if (phase) requestAnimationFrame(frame);
+      };
+      this.introWait = 0;
+      this.intro = { token, phase: root.Picture.phaseAt(0) };
+      this.render();
+      requestAnimationFrame(frame);
     }
 
     // Back to the starting line with the current array and algorithms
@@ -197,19 +282,23 @@
       this.acc = 0;
       ['left', 'right'].forEach((side) => {
         const lane = this.lanes[side];
-        lane.run = trace(this.algos[side], this.array);
+        lane.run = trace(this.algos[side], this.array, this.isPicture);
         lane.arr = this.array.slice();
         lane.pos = 0; lane.cmp = 0; lane.wr = 0; lane.hi = null;
         lane.el.querySelector('.vs-name').textContent = NAMES[this.algos[side]];
         lane.el.classList.remove('won', 'lost');
       });
       this.$('vsResult').hidden = true;
-      this.render();
+      this.$('btnVsSkip').hidden = true;
       this.resizeCanvas();
     }
 
     start() {
       if (this.finished) this.reset();
+      this.intro = null;
+      // On a phone the button is below the track: go back up so the race is not missed
+      const stage = this.$('vsStage');
+      if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
       this.isRunning = true;
       this.setButton();
       this.$('vsStatus').textContent = T('¡Corriendo!', 'Racing!');
@@ -217,7 +306,7 @@
       const frame = (now) => {
         if (!this.isRunning) return;
         if (last === null) last = now;
-        this.acc += (opsPerSecond(this.speed) * Math.min(100, now - last)) / 1000;
+        this.acc += (this.opsRate() * Math.min(100, now - last)) / 1000;
         last = now;
         const k = Math.floor(this.acc);
         this.acc -= k;
@@ -227,12 +316,21 @@
       this.raf = requestAnimationFrame(frame);
     }
 
+    opsRate() { return this.isPicture ? root.Picture.rate(this.pieces, this.speed) : opsPerSecond(this.speed); }
+
+    // The winner is known: play what is left of the other side at once
+    skip() {
+      this.pause();
+      this.advance(Math.max(...['left', 'right'].map((s) => this.lanes[s].run.ops.length - this.lanes[s].pos)));
+    }
+
     // Both sides make the same number of operations; a side that already finished waits
     advance(k) {
       ['left', 'right'].forEach((side) => {
         const lane = this.lanes[side];
         for (let s = 0; s < k && lane.pos < lane.run.ops.length; s++) {
-          const op = lane.run.ops[lane.pos++];
+          const raw = lane.run.ops[lane.pos++];
+          const op = typeof raw === 'number' ? unpack(raw) : raw;
           if (op.t === 'cmp') { lane.cmp++; lane.hi = { cmp: [op.i, op.j] }; }
           else if (op.t === 'swap') { lane.wr++; [lane.arr[op.i], lane.arr[op.j]] = [lane.arr[op.j], lane.arr[op.i]]; lane.hi = { wr: [op.i, op.j] }; }
           else { lane.wr++; lane.arr[op.i] = op.v; lane.hi = { wr: [op.i] }; }
@@ -252,11 +350,13 @@
       if (done[v.winner === 'left' ? 0 : 1]) {
         this.lanes[v.winner].el.classList.add('won');
         this.lanes[loser].el.classList.add('lost');
+        this.$('btnVsSkip').hidden = false;
       }
     }
 
     finish() {
       this.finished = true;
+      this.$('btnVsSkip').hidden = true;
       this.isRunning = false;
       this.setButton();
       this.$('vsStatus').textContent = T('Terminado', 'Finished');
@@ -285,6 +385,7 @@
       const acc = root.account;
       if (!acc) return;
       acc.record('versus', 'race');
+      if (this.isPicture) acc.record('versus', 'picture');
       if (!v.winner) return;
       const w = this.algos[v.winner], l = this.algos[v.winner === 'left' ? 'right' : 'left'];
       if (FAST.includes(w) && SLOW.includes(l)) acc.record('versus', 'nlogn');
@@ -292,6 +393,7 @@
     }
 
     pause() {
+      this.intro = null;
       this.isRunning = false;
       if (this.raf) cancelAnimationFrame(this.raf);
       this.raf = null;
@@ -300,6 +402,7 @@
     }
 
     stop() {
+      this.intro = null;
       this.isRunning = false;
       if (this.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(this.raf);
       this.raf = null;
@@ -322,13 +425,19 @@
         const lane = this.lanes[side];
         if (!lane || !lane.canvas.parentElement) return;
         const w = lane.canvas.parentElement.getBoundingClientRect().width || 480;
-        lane.canvas.width = Math.round(w);
-        lane.canvas.height = Math.round(Math.min(260, Math.max(150, w * 0.5)));
+        // Pieces are small: draw them at the real resolution of the screen
+        lane.scale = this.isPicture ? Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1) : 1;
+        lane.canvas.width = Math.round(w * lane.scale);
+        lane.canvas.height = Math.round((this.isPicture ? w * root.Picture.RATIO : Math.min(260, Math.max(150, w * 0.5))) * lane.scale);
       });
       this.render();
     }
 
     render() {
+      if (this.isPicture) {
+        this.$('vsPhase').textContent = this.intro && this.intro.phase ? this.intro.phase.text
+          : T('Señala o toca una pieza para ver su número con la lupa.', 'Point at or tap a piece to see its number with the magnifier.');
+      }
       ['left', 'right'].forEach((side) => {
         const lane = this.lanes[side];
         if (!lane || !lane.run) return;
@@ -345,6 +454,15 @@
     draw(lane, done) {
       const { ctx, canvas, arr, hi } = lane;
       if (!ctx) return;
+      if (this.isPicture) {
+        const k = lane.scale || 1;
+        ctx.setTransform(k, 0, 0, k, 0, 0);
+        root.Picture.draw(ctx, canvas.width / k, canvas.height / k, {
+          n: arr.length, arr, hi, done, img: root.Picture.get(this.image), numbers: this.numbers, lens: lane.lens,
+          phase: this.intro && this.intro.phase, color: (name, fallback) => this.tc(name, fallback)
+        });
+        return;
+      }
       const w = canvas.width, h = canvas.height, n = arr.length;
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = this.tc('--cv-floor', '#d4dce4');
@@ -368,6 +486,6 @@
     }
   }
 
-  root.Versus = { NAMES, FAST, SLOW, makeArray, trace, verdict, opsPerSecond, VersusStation };
+  root.Versus = { NAMES, FAST, SLOW, makeArray, trace, pack, unpack, verdict, opsPerSecond, VersusStation };
   root.versusStation = new VersusStation();
 })(typeof window !== 'undefined' ? window : globalThis);

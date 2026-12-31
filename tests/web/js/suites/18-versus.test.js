@@ -122,7 +122,7 @@ module.exports = (t, { createEnv, read, loadOrder }) => {
       ['play', 'learn', 'build'].forEach((s) => t.ok(new RegExp(`id="tab-versus"[\\s\\S]*?data-step="${s}"[\\s\\S]*?MODULE: CONCURRENCY`).test(html), s));
       t.ok(loadOrder().includes('js/modules/versus.js'));
       const env = createEnv(); env.load('js/progress.js');
-      t.deepEq(env.window.Progress.CHECKLISTS.versus.items.map((i) => i.id), ['race', 'nlogn', 'upset']);
+      t.deepEq(env.window.Progress.CHECKLISTS.versus.items.map((i) => i.id), ['race', 'nlogn', 'upset', 'picture']);
     });
     t.test('the algorithms bench says it has 5 stations', () => t.ok(/area\/algorithms" class="bench"[\s\S]*?5 estaciones/.test(html)));
     t.test('the station speaks English', () => {

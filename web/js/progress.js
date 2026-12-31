@@ -24,7 +24,8 @@
       items: [
         { id: 'race', label: T('Terminar una carrera', 'Finish a race') },
         { id: 'nlogn', label: T('Ver a un O(n log n) ganarle a un O(n²)', 'Watch an O(n log n) beat an O(n²)') },
-        { id: 'upset', label: T('Ver a un O(n²) ganarle a un O(n log n)', 'Watch an O(n²) beat an O(n log n)') }
+        { id: 'upset', label: T('Ver a un O(n²) ganarle a un O(n log n)', 'Watch an O(n²) beat an O(n log n)') },
+        { id: 'picture', label: T('Ver a dos algoritmos armar una imagen', 'Watch two algorithms put a picture together') }
       ]
     },
     bigo: {

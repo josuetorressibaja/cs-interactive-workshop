@@ -56,7 +56,7 @@ const GUIDE_LINES = {
     build: T('Este código cambia según el algoritmo que tengas seleccionado.', 'This code changes with the algorithm you have selected.')
   },
   versus: {
-    play: T('Escoge dos algoritmos y dale a ¡Arranquen!: los dos ordenan el mismo arreglo, una operación a la vez.', 'Pick two algorithms and press Go!: both sort the same array, one operation at a time.'),
+    play: T('Escoge dos algoritmos y dale a ¡Arranquen! Puedes verlos ordenar barras o armar una imagen, pieza por pieza.', 'Pick two algorithms and press Go! You can watch them sort bars or put a picture together, piece by piece.'),
     learn: T('Gana el que hace menos operaciones. Aquí ves por qué, y cuánto cuesta cada algoritmo.', 'The one that makes fewer operations wins. Here you see why, and how much each algorithm costs.'),
     build: T('Arma tu propia carrera en C++: cuenta comparaciones y mide el tiempo.', 'Build your own race in C++: count comparisons and measure the time.')
   },
@@ -114,6 +114,7 @@ const TOURS = {
     { sel: '#modSteps', title: T('Después, entiende', 'Then, understand'), text: T('En «Entiende» está la idea y su costo. En «Implementa», el código.', 'The idea and its cost are in "Understand". The code is in "Implement".') }
   ],
   versus: [
+    { sel: '#vsModes', title: T('Barras o imagen', 'Bars or picture'), text: T('La misma carrera vista de dos formas. En Imagen, cada pieza tiene un número y ordenarlos arma la imagen.', 'The same race seen in two ways. In Picture, every piece has a number and sorting them puts the picture together.') },
     { sel: '#vsPicks', title: T('Escoge a los retadores', 'Pick the challengers'), text: T('Dos de los ocho algoritmos. Empieza con Quick Sort contra Bubble Sort.', 'Two of the eight algorithms. Start with Quick Sort against Bubble Sort.') },
     { sel: '#vsPresets', title: T('La misma pista para los dos', 'The same track for both'), text: T('Los dos ordenan exactamente el mismo arreglo. Prueba también Casi ordenado.', 'Both sort exactly the same array. Also try Nearly sorted.') },
     { sel: '#btnVsRun', title: T('¡Arranquen!', 'Go!'), text: T('En cada tic, cada uno hace una operación: comparar o escribir.', 'On every tick, each one makes one operation: a comparison or a write.') },
@@ -386,7 +387,7 @@ class App {
     const sorting = window.algorithmsStation;
     if (sorting && sorting.isRunning) sorting.pause();
     const race = window.versusStation;
-    if (race && race.isRunning) race.pause();
+    if (race && (race.isRunning || race.intro)) race.pause();
     const bigo = window.bigoStation;
     if (bigo && bigo.isRunning) bigo.pause();
     const heat = window.heatStation;

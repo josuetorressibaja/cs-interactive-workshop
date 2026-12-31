@@ -931,6 +931,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   padding: 24px;
   min-width: 0;
 }
+/* Room for the corner buttons when a station scrolls up to its stage */
+.stage { scroll-margin-top: 72px; }
 .canvas-container { position: relative; width: 100%; border-radius: 12px; overflow: hidden; background: var(--surface-hi); border: 2px solid var(--paper-line); }
 .canvas-container canvas { display: block; width: 100%; }
 
@@ -986,11 +988,31 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .vs-status { margin-left: auto; }
 .vs-status b { color: var(--box-ink); }
 .vs-result { margin-top: .9rem; }
+.vs-skip { margin-top: .7rem; }
+/* The picture view: one race above the other, each with its counters on the side */
+.vs-phase { margin: 0 .3rem .5rem; font-weight: 700; font-size: .95rem; color: var(--box-ink); }
+.is-picture .vs-bars-only { display: none; }
+.is-picture .vs-lanes { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+.is-picture .vs-lane { grid-template-columns: minmax(0, 1fr) 13rem; grid-template-rows: auto auto 1fr; column-gap: 1rem; padding: .5rem; }
+.is-picture .vs-lane .canvas-container { grid-column: 1; grid-row: 1 / -1; align-self: start; border-color: var(--box-ink); }
+.is-picture .vs-lane canvas { height: auto; aspect-ratio: 16 / 9; cursor: zoom-in; }
+.is-picture .vs-lane > :not(.canvas-container) { grid-column: 2; }
+.is-picture .vs-lane-head { flex-wrap: wrap; }
+.is-picture .vs-stats { grid-template-columns: minmax(0, 1fr); align-content: start; }
 .vs-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: .82rem; }
 .vs-table th { text-align: left; font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); padding: .3rem .25rem; border-bottom: 2px solid var(--paper-line); }
 .vs-table td { padding: .28rem .25rem; border-bottom: 1px dashed var(--paper-line); font-family: var(--font-mono); color: var(--box-ink); white-space: nowrap; }
 .vs-table td:first-child { font-family: var(--font-sans); font-weight: 700; }
-@media (max-width: 720px) { .vs-lanes { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .vs-lanes { grid-template-columns: 1fr; }
+  /* Both pictures share the screen: only the operations count stays under each one */
+  .is-picture .vs-lane { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: .35rem; padding: .3rem; }
+  .is-picture .vs-lane .canvas-container { grid-row: auto; }
+  .is-picture .vs-lane > :not(.canvas-container) { grid-column: 1; }
+  .is-picture .vs-stats { grid-template-columns: minmax(0, 1fr); }
+  .is-picture .vs-stats > div:not(:last-child) { display: none; }
+  .is-picture .vs-stats > div { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+}
 
 /* Big-O race: six robots on the track (time) and six shelves of boxes (space) */
 .bo-track, .bo-store {

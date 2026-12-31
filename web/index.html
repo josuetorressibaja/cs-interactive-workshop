@@ -1013,6 +1013,10 @@
         <section id="tab-versus" class="tab-pane">
 
           <div class="step-pane active" data-step="play">
+            <div class="subtabs" id="vsModes">
+              <button class="subtab active" data-view="bars">Barras</button>
+              <button class="subtab" data-view="picture">Imagen</button>
+            </div>
             <div class="workspace-grid">
               <div class="clipboard">
                 <div class="ctl" id="vsPicks">
@@ -1046,11 +1050,37 @@
                     <button class="chip active" data-dist="random">Aleatorio</button>
                     <button class="chip" data-dist="nearly-sorted">Casi ordenado</button>
                     <button class="chip" data-dist="reversed">Invertido</button>
-                    <button class="chip" data-dist="few-unique">Pocos valores</button>
+                    <button class="chip" id="vsFewUnique" data-dist="few-unique">Pocos valores</button>
                   </div>
                 </div>
 
-                <div class="ctl">
+                <div class="ctl" id="vsImages" hidden>
+                  <div class="ctl-label">Imagen</div>
+                  <div class="chips">
+                    <button class="chip active" data-image="starry">La noche estrellada</button>
+                    <button class="chip" data-image="bit">Bit en el taller</button>
+                    <button class="chip" data-image="sunset">Atardecer</button>
+                  </div>
+                </div>
+
+                <div class="ctl" id="vsPieces" hidden>
+                  <div class="ctl-label">Piezas</div>
+                  <div class="chips">
+                    <button class="chip" data-pieces="64">64</button>
+                    <button class="chip active" data-pieces="256">256</button>
+                    <button class="chip" data-pieces="1024">1024</button>
+                  </div>
+                </div>
+
+                <div class="ctl" id="vsNumbersCtl" hidden>
+                  <label class="switch">
+                    <input type="checkbox" id="vsNumbers">
+                    <span class="knob"></span>
+                    <span>Ver los números</span>
+                  </label>
+                </div>
+
+                <div class="ctl" id="vsSizeCtl">
                   <div class="ctl-label"><label for="vsSize">Cantidad de elementos</label><span id="vsSizeVal" class="ctl-value">40</span></div>
                   <input type="range" id="vsSize" min="10" max="120" value="40">
                 </div>
@@ -1067,6 +1097,7 @@
               </div>
 
               <div class="stage" id="vsStage">
+                <p class="vs-phase" id="vsPhase" hidden></p>
                 <div class="vs-lanes">
                   <div class="vs-lane" data-side="left">
                     <div class="vs-lane-head"><span class="vs-name" id="vsNameLeft">Quick Sort</span><span class="vs-flag">¡Primero!</span></div>
@@ -1090,12 +1121,13 @@
                   </div>
                 </div>
                 <div class="legend">
-                  <span><i style="background:#3d8fd6"></i>Sin ordenar</span>
+                  <span class="vs-bars-only"><i style="background:#3d8fd6"></i>Sin ordenar</span>
                   <span><i style="background:#f6c33b"></i>Comparando</span>
                   <span><i style="background:#e8512a"></i>Escribiendo</span>
-                  <span><i style="background:#4fb477"></i>Terminó</span>
+                  <span class="vs-bars-only"><i style="background:#4fb477"></i>Terminó</span>
                   <span class="vs-status"><span>Estado:</span> <b id="vsStatus">Listo</b></span>
                 </div>
+                <button id="btnVsSkip" class="btn btn-sm vs-skip" hidden><svg class="ic"><use href="#i-last"/></svg>Saltar al final</button>
                 <div class="note vs-result" id="vsResult" hidden><strong id="vsResultTitle"></strong><span id="vsResultText"></span></div>
               </div>
             </div>
@@ -1125,6 +1157,25 @@
                     <tr><td>Radix Sort</td><td>n·k</td><td>n·k</td><td>n·k</td></tr>
                   </tbody>
                 </table>
+              </article>
+
+              <article class="learn-card">
+                <h3>¿Cómo se ordena una imagen?</h3>
+                <p>Igual que un arreglo. Se corta en piezas y cada una recibe un <strong>número: el lugar donde va</strong>. La 1 es la esquina de arriba a la izquierda y la última, la de abajo a la derecha.</p>
+                <p>El algoritmo nunca ve la imagen: solo compara y mueve números. Cuando quedan en orden, la imagen aparece sola.</p>
+                <div class="note"><strong>Compruébalo</strong>En la vista de Imagen, activa «Ver los números» en medio de la carrera.</div>
+              </article>
+
+              <article class="learn-card wide">
+                <h3>Cada algoritmo arma la imagen a su manera</h3>
+                <ul class="plain">
+                  <li><strong>Quick Sort</strong> separa las piezas en «van antes» y «van después», y termina la imagen por zonas, de arriba hacia abajo.</li>
+                  <li><strong>Merge Sort</strong> ordena pedazos cada vez más grandes. La imagen se ve repetida en franjas hasta la última mezcla.</li>
+                  <li><strong>Heap Sort</strong> saca siempre la pieza con el número más alto: la imagen crece de abajo hacia arriba.</li>
+                  <li><strong>Selection Sort</strong> busca la pieza que sigue y la coloca: la imagen se pinta en orden, una por una.</li>
+                  <li><strong>Bubble Sort</strong> también termina primero la parte de abajo, porque los números altos «flotan» hacia el final.</li>
+                  <li><strong>Radix Sort</strong> ordena por unidades, luego por decenas, luego por centenas: parece un desorden hasta la última pasada.</li>
+                </ul>
               </article>
 
               <article class="learn-card wide">

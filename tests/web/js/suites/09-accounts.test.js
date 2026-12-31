@@ -65,7 +65,7 @@ module.exports = (t, { createEnv, read, loadOrder }) => {
       let p = P.empty(); P.CHECKLISTS['datastructures-easy'].items.forEach((i) => { p = P.record(p, 'datastructures-easy', i.id, T0).progress; });
       t.eq(P.stationStats(p, 'datastructures-easy').complete, true); t.eq(P.overall(p).stationsComplete, 1);
     });
-    t.test('the whole workshop has 55 checklist items across 14 stations', () => { const o = P.overall(P.empty()); t.eq(o.total, 55); t.eq(o.stations, 14); });
+    t.test('the whole workshop has 56 checklist items across 14 stations', () => { const o = P.overall(P.empty()); t.eq(o.total, 56); t.eq(o.stations, 14); });
     t.test('merging keeps items from both sides with the earliest time', () => {
       const a = P.record(P.empty(), 'sql', 'solve:join-where', T0 + 50).progress;
       let b = P.record(P.empty(), 'sql', 'solve:join-where', T0).progress;
