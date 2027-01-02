@@ -5,12 +5,15 @@
 [![Concurrency](https://img.shields.io/badge/Concurrency-POSIX%20Threads%20%7C%20OpenMP%20%7C%20Atomics-orange?style=flat-square)](https://computing.llnl.gov/tutorials/pthreads/)
 [![Networking](https://img.shields.io/badge/Networking-BSD%20Sockets%20%7C%20HTTP%201.1-purple?style=flat-square)](docs/networking/Protocol_Specification.md)
 [![Vite](https://img.shields.io/badge/Build-Vite-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tests](https://img.shields.io/badge/Tests-1%2C542%20Passing-brightgreen?style=flat-square)](#testing)
+[![Tests](https://img.shields.io/badge/Tests-1%2C636%20Passing-brightgreen?style=flat-square)](#testing)
+[![AI-Assisted](https://img.shields.io/badge/AI--Assisted-Claude_Code-d97757?style=flat-square&logo=anthropic&logoColor=white)](https://claude.com/claude-code)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](https://opensource.org/licenses/MIT)
 
 An interactive workshop for Computer Science students at the School of Computer Science and Informatics (ECCI) of the University of Costa Rica (UCR). It covers algorithms and data structures, parallel and concurrent programming, networking, classic coding problems, SQL and Git, through visual simulations in the browser backed by real C and C++ engines.
 
 The workshop is written in Spanish with a full English translation, has two looks (the tech lab and the original wooden workshop), works on phones, tablets and desktops, and includes Bit, a robot guide with a tour for every station. Accounts are optional: guests keep their progress on their own device, and students who sign in with Google keep it in the cloud.
+
+**This is an AI-assisted personal project.** It was made with the explicit purpose of testing and using AI capabilities and skills: it is developed with Claude Code (Anthropic), and its commits credit Claude as co-author.
 
 **Live:** [https://workshop.josuetorressibaja.com/](https://workshop.josuetorressibaja.com/)
 
